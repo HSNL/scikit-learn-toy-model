@@ -9,14 +9,15 @@ from sklearn.metrics import accuracy_score, r2_score
 from sklearn.model_selection import train_test_split
 
 model_dir = Path("models")
+data_dir = Path("data")
 
 # Read back Iris test CSV
-X_iris_test = pd.read_csv(model_dir / "iris_test_data.csv")
-y_iris_test = pd.read_csv(model_dir / "iris_test_target.csv")["target"]
+X_iris_test = pd.read_csv(data_dir / "iris_test_data.csv")
+y_iris_test = pd.read_csv(data_dir / "iris_test_target.csv")["target"]
 
 # Read back Diabetes test CSV
-X_diabetes_test = pd.read_csv(model_dir / "diabetes_test_data.csv")
-y_diabetes_test = pd.read_csv(model_dir / "diabetes_test_target.csv")["target"]
+X_diabetes_test = pd.read_csv(data_dir / "diabetes_test_data.csv")
+y_diabetes_test = pd.read_csv(data_dir / "diabetes_test_target.csv")["target"]
 
 # Read back joblib models
 iris_model = joblib.load(model_dir / "iris_random_forest.joblib")
